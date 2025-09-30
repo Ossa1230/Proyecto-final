@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - Mi Empresa</title>
+       <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="styles3.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="inicio.html" class="logo">3DOG DIGITAL</a>
+            <ul class="nav-links">
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="acerca.html">Acerca de</a></li>
+                <li><a href="productos.html" class="active">Tienda</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="products-section">
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-icon">👥</span>
+                <div class="stat-info">
+                    <h4 id="totalVisitors">0</h4>
+                    <p>Visitantes Totales</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">👁️</span>
+                <div class="stat-info">
+                    <h4 id="pageViews">0</h4>
+                    <p>Visitas de Hoy</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🛍️</span>
+                <div class="stat-info">
+                    <h4 id="totalProducts">8</h4>
+                    <p>Productos Disponibles</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <div class="stat-info">
+                    <h4>4.8/5</h4>
+                    <p>Valoración Promedio</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2 class="section-title">Nuestra Tienda</h2>
+            <p style="font-size: 1.2rem; color: #666; max-width: 600px; margin: 0 auto;">
+                Encuentra los mejores productos tecnológicos para tu empresa
+            </p>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-filter="all">Todos</div>
+                <div class="filter-tab" data-filter="software">Software</div>
+                <div class="filter-tab" data-filter="hardware">Hardware</div>
+                <div class="filter-tab" data-filter="servicios">Servicios</div>
+            </div>
+            
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Buscar productos..." id="searchInput">
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Los productos se generarán dinámicamente con JavaScript -->
+        </div>
+    </section>
+
+    <!-- Modal del Carrito -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>🛒 Mi Carrito</h2>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos para comenzar a comprar</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos
+        const products = [
+            {
+                id: 1,
+                name: 'Sistema ERP Enterprise',
+                category: 'software',
+                price: 299,
+                originalPrice: 399,
+                discount: 25,
+                icon: '💻',
+                description: 'Sistema completo de gestión empresarial',
+                features: ['Gestión de inventarios', 'Control financiero', 'Recursos humanos', 'Reportes en tiempo real'],
+                stock: 15,
+                rating: 4.9,
+                reviews: 127,
+                views: 1245
+            },
+            {
+                id: 2,
+                name: 'App Móvil Premium',
+                category: 'software',
+                price: 150,
+                originalPrice: 200,
+                discount: 25,
+                icon: '📱',
+                description: 'Aplicación móvil personalizada',
+                features: ['Diseño responsive', 'Notificaciones push', 'Analytics avanzados', 'Modo offline'],
+                stock: 25,
+                rating: 4.7,
+                reviews: 89,
+                views: 892
+            },
+            {
+                id: 3,
+                name: 'Servidor Pro X1000',
+                category: 'hardware',
+                price: 1899,
+                originalPrice: null,
+                discount: 0,
+                icon: '🖥️',
+                description: 'Servidor de alto rendimiento',
+                features: ['Intel Xeon', '64GB RAM', 'SSD 2TB', 'Soporte 24/7'],
+                stock: 5,
+                rating: 4.8,
+                reviews: 45,
+                views: 634
+            },
+            {
+                id: 4,
+                name: 'Consultoría IT Premium',
+                category: 'servicios',
+                price: 120,
+                originalPrice: null,
+                discount: 0,
+                icon: '🛠️',
+                description: 'Asesoría especializada en tecnología',
+                features: ['Análisis de sistemas', 'Optimización', 'Capacitación', 'Soporte continuo'],
+                stock: 100,
+                rating: 5.0,
+                reviews: 234,
+                views: 1567
+            },
+            {
+                id: 5,
+                name: 'Suite de Seguridad Pro',
+                category: 'software',
+                price: 249,
+                originalPrice: 349,
+                discount: 29,
+                icon: '🔒',
+                description: 'Protección completa para tu empresa',
+                features: ['Firewall avanzado', 'Antivirus con IA', 'Backup automático', 'Monitoreo 24/7'],
+                stock: 30,
+                rating: 4.9,
+                reviews: 167,
+                views: 1089
+            },
+            {
+                id: 6,
+                name: 'Cloud Enterprise',
+                category: 'servicios',
+                price: 99,
+                originalPrice: 149,
+                discount: 34,
+                icon: '☁️',
+                description: 'Almacenamiento en la nube ilimitado',
+                features: ['Almacenamiento escalable', 'Backup redundante', 'Acceso global', 'Alta seguridad'],
+                stock: 999,
+                rating: 4.6,
+                reviews: 312,
+                views: 2134
+            },
+            {
+                id: 7,
+                name: 'NAS Storage 100TB',
+                category: 'hardware',
+                price: 799,
+                originalPrice: 999,
+                discount: 20,
+                icon: '💾',
+                description: 'Sistema de almacenamiento en red',
+                features: ['100TB expandible', 'RAID automático', 'Acceso remoto', 'Interfaz web'],
+                stock: 8,
+                rating: 4.7,
+                reviews: 56,
+                views: 445
+            },
+            {
+                id: 8,
+                name: 'Analytics BI Platform',
+                category: 'software',
+                price: 199,
+                originalPrice: null,
+                discount: 0,
+                icon: '📊',
+                description: 'Inteligencia de negocios avanzada',
+                features: ['Dashboards interactivos', 'ML predictivo', 'Múltiples fuentes', 'Alertas inteligentes'],
+                stock: 20,
+                rating: 4.8,
+                reviews: 98,
+                views: 876
+            }
+        ];
+
+        // Estado de la aplicación
+        let cart = [];
+        let pageViews = 0;
+        let totalVisitors = 0;
+
+        // Inicializar la página
+        function init() {
+            loadStats();
+            renderProducts(products);
+            loadCart();
+            updateCartUI();
+            setupEventListeners();
+            animateStats();
+        }
+
+        // Cargar estadísticas
+        function loadStats() {
+            // Simular carga de estadísticas (en producción vendría de un servidor)
+            let storedVisitors = localStorage.getItem('totalVisitors') || 0;
+            let storedViews = localStorage.getItem('pageViews') || 0;
+            
+            totalVisitors = parseInt(storedVisitors) + 1;
+            pageViews = parseInt(storedViews) + 1;
+            
+            localStorage.setItem('totalVisitors', totalVisitors);
+            localStorage.setItem('pageViews', pageViews);
+        }
+
+        // Animar estadísticas
+        function animateStats() {
+            animateValue('totalVisitors', 0, totalVisitors, 2000);
+            animateValue('pageViews', 0, pageViews, 2000);
+        }
+
+        function animateValue(id, start, end, duration) {
+            const element = document.getElementById(id);
+            const range = end - start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                element.textContent = current.toLocaleString();
+                if (current === end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        // Renderizar productos
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = productsToRender.map(product => `
+                <div class="product-card" data-category="${product.category}" data-id="${product.id}">
+                    <div class="product-image">
+                        <div class="product-icon">${product.icon}</div>
+                        <div class="product-badges">
+                            ${product.discount > 0 ? `<div class="discount-badge">-${product.discount}%</div>` : ''}
+                            ${product.stock <= 5 && product.stock > 0 ? '<div class="product-badge" style="background: #ffc107; color: #333;">¡Últimas unidades!</div>' : ''}
+                            ${product.rating >= 4.8 ? '<div class="product-badge">⭐ Top Rated</div>' : ''}
+                        </div>
+                        <div class="views-badge">
+                            <span>👁️</span>
+                            <span>${product.views.toLocaleString()} vistas</span>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-header">
+                            <h3 class="product-title">${product.name}</h3>
+                            <span class="stock-badge ${product.stock <= 5 ? 'low' : ''} ${product.stock === 0 ? 'out' : ''}">
+                                ${product.stock > 0 ? `${product.stock} disponibles` : 'Agotado'}
+                            </span>
+                        </div>
+                        
+                        <div class="product-rating">
+                            <span class="stars">${'⭐'.repeat(Math.floor(product.rating))}</span>
+                            <span class="rating-count">${product.rating} (${product.reviews} reseñas)</span>
+                        </div>
+                        
+                        <p class="product-description">${product.description}</p>
+                        
+                        <ul class="product-features">
+                            ${product.features.slice(0, 3).map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                        
+                        <div class="product-price-section">
+                            <div class="price-container">
+                                <span class="current-price">${product.price}</span>
+                                ${product.originalPrice ? `
+                                    <span class="original-price">${product.originalPrice}</span>
+                                ` : ''}
+                            </div>
+                            <span class="price-period">${product.category === 'hardware' ? 'Pago único' : 'por mes'}</span>
+                        </div>
+                        
+                        <div class="quantity-section">
+                            <span class="quantity-label">Cantidad:</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="changeQuantity(${product.id}, -1)">-</button>
+                                <input type="number" class="quantity-input" id="qty-${product.id}" value="1" min="1" max="${product.stock}" readonly>
+                                <button class="quantity-btn" onclick="changeQuantity(${product.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                            <span>🛒</span>
+                            <span>${product.stock === 0 ? 'Agotado' : 'Agregar al Carrito'}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cambiar cantidad
+        function changeQuantity(productId, change) {
+            const input = document.getElementById(`qty-${productId}`);
+            const product = products.find(p => p.id === productId);
+            let currentQty = parseInt(input.value);
+            let newQty = currentQty + change;
+            
+            if (newQty >= 1 && newQty <= product.stock) {
+                input.value = newQty;
+            }
+        }
+
+        // Agregar al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const quantity = parseInt(qtyInput.value);
+            
+            // Verificar si el producto ya está en el carrito
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: quantity
+                });
+            }
+            
+            saveCart();
+            updateCartUI();
+            showNotification(`✅ ${product.name} agregado al carrito`);
+            
+            // Resetear cantidad
+            qtyInput.value = 1;
+        }
+
+        // Actualizar UI del carrito
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            // Actualizar contador
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (totalItems === 0) {
+                cartCount.style.display = 'none';
+            } else {
+                cartCount.style.display = 'flex';
+            }
+            
+            // Actualizar items del carrito
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega productos para comenzar a comprar</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">${item.icon}</div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${item.price} × ${item.quantity}</div>
+                            <div class="cart-item-quantity">
+                                <button class="cart-qty-btn" onclick="updateCartQuantity(${item.id}, -1)">-</button>
+                                <span style="padding: 0 0.5rem; font-weight: bold;">${item.quantity}</span>
+                                <button class="cart-qty-btn" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">×</button>
+                    </div>
+                `).join('');
+            }
+            
+            // Actualizar total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `${total.toLocaleString()}`;
+        }
+
+        // Actualizar cantidad en el carrito
+        function updateCartQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (item) {
+                const newQuantity = item.quantity + change;
+                
+                if (newQuantity > 0 && newQuantity <= product.stock) {
+                    item.quantity = newQuantity;
+                    saveCart();
+                    updateCartUI();
+                } else if (newQuantity === 0) {
+                    removeFromCart(productId);
+                } else if (newQuantity > product.stock) {
+                    showNotification(`⚠️ Solo hay ${product.stock} unidades disponibles`);
+                }
+            }
+        }
+
+        // Remover del carrito
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+            showNotification('🗑️ Producto eliminado del carrito');
+        }
+
+        // Toggle del carrito
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            const cartOverlay = document.getElementById('cartOverlay');
+            
+            cartModal.classList.toggle('open');
+            cartOverlay.classList.toggle('open');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('⚠️ Tu carrito está vacío');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const itemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const message = `🎉 ¡Gracias por tu compra!\n\nResumen:\n- ${itemsCount} productos\n- Total: ${total.toLocaleString()}\n\nSerás redirigido al proceso de pago.`;
+            
+            alert(message);
+            
+            // Limpiar carrito
+            cart = [];
+            saveCart();
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Guardar carrito
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Cargar carrito
+        function loadCart() {
+            const savedCart = localStorage.getItem('cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+
+        // Mostrar notificación
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+                font-weight: 600;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filtros
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    const searchTerm = document.getElementById('searchInput').value;
+                    filterProducts(filter, searchTerm);
+                });
+            });
+            
+            // Búsqueda
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const activeFilter = document.querySelector('.filter-tab.active').getAttribute('data-filter');
+                filterProducts(activeFilter, this.value);
+            });
+            
+            // Cerrar carrito al hacer clic fuera
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const cartModal = document.getElementById('cartModal');
+                    if (cartModal.classList.contains('open')) {
+                        toggleCart();
+                    }
+                }
+            });
+        }
+
+        // Filtrar productos
+        function filterProducts(category, searchTerm) {
+            let filtered = products;
+            
+            // Filtrar por categoría
+            if (category !== 'all') {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            
+            // Filtrar por búsqueda
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    p.description.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            renderProducts(filtered);
+            
+            // Mostrar mensaje si no hay resultados
+            if (filtered.length === 0) {
+                document.getElementById('productsGrid').innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #666;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🔍</div>
+                        <h3>No se encontraron productos</h3>
+                        <p>Intenta con otros términos de búsqueda</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Agregar estilos de animación
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

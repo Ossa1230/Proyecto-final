@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de - Mi Empresa</title>
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="inicio.html" class="logo">3DOG DIGITAL</a>
+            <ul class="nav-links">
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="acerca.html" class="active">Acerca de</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="about-section">
+        <div class="section-header">
+            <h2 class="section-title">Acerca de Nosotros</h2>
+            <p class="section-subtitle">Conoce nuestra historia, misión y los valores que nos impulsan a ser mejores cada día</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Nuestra Historia</h3>
+                <p>Fundada en 2015, nuestra empresa nació con la visión de transformar la manera en que las personas interactúan con la tecnología. Comenzamos como un pequeño equipo de desarrolladores apasionados y hemos crecido hasta convertirnos en líderes en soluciones innovadoras.</p>
+                
+                <p>A lo largo de estos años, hemos trabajado incansablemente para ofrecer productos de calidad excepcional, siempre manteniendo nuestro compromiso con la excelencia y la satisfacción del cliente.</p>
+                
+                <p>Hoy, con más de 8 años de experiencia, continuamos innovando y adaptándonos a las necesidades cambiantes del mercado, siempre con la misma pasión del primer día.</p>
+            </div>
+            
+            <div class="about-image">
+                <div class="about-image-content">
+                    <h4>8+ Años de Experiencia</h4>
+                    <p>Innovando y creando soluciones que marcan la diferencia en el mercado tecnológico</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Proyectos Completados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Clientes Satisfechos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8+</span>
+                    <span class="stat-label">Años de Experiencia</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Soporte Técnico</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h4>Nuestra Misión</h4>
+                <p>Crear soluciones tecnológicas innovadoras que simplifiquen la vida de las personas y potencien el crecimiento de las empresas, siempre manteniendo los más altos estándares de calidad.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔮</div>
+                <h4>Nuestra Visión</h4>
+                <p>Ser reconocidos como líderes globales en innovación tecnológica, transformando industrias y mejorando la calidad de vida de las personas a través de la tecnología.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h4>Nuestros Valores</h4>
+                <p>Excelencia, integridad, innovación y compromiso con nuestros clientes son los pilares fundamentales que guían cada una de nuestras decisiones y acciones diarias.</p>
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h3 style="text-align: center; font-size: 2rem; color: #333; margin-bottom: 1rem;">Nuestro Equipo</h3>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Conoce a las personas que hacen posible nuestra visión</p>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-avatar">👨‍💼</div>
+                    <h4 class="team-name">Carlos Rodríguez</h4>
+                    <p class="team-role">CEO & Fundador</p>
+                    <p class="team-description">Visionario y líder con más de 10 años de experiencia en tecnología</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-avatar">👩‍💻</div>
+                    <h4 class="team-name">María González</h4>
+                    <p class="team-role">Directora de Tecnología</p>
+                    <p class="team-description">Experta en desarrollo de software y arquitectura de sistemas</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-avatar">👨‍🎨</div>
+                    <h4 class="team-name">Jorge Martínez</h4>
+                    <p class="team-role">Director de Diseño</p>
+                    <p class="team-description">Creativo especializado en experiencia de usuario y diseño visual</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-avatar">👩‍💼</div>
+                    <h4 class="team-name">Ana López</h4>
+                    <p class="team-role">Gerente de Ventas</p>
+                    <p class="team-description">Especialista en relaciones comerciales y desarrollo de negocios</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animaciones a elementos
+        const animatedElements = document.querySelectorAll('.feature-card, .about-content, .stats-section, .team-member');
+        animatedElements.forEach((element, index) => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'all 0.6s ease';
+            element.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(element);
+        });
+
+        // Contador animado para estadísticas
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                
+                if (target.toString().includes('+')) {
+                    element.textContent = Math.floor(current) + '+';
+                } else if (target.toString().includes('/')) {
+                    element.textContent = target;
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 20);
+        }
+
+        // Observar estadísticas para animarlas
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('500')) animateCounter(stat, 500);
+                        else if (text.includes('100')) animateCounter(stat, 100);
+                        else if (text.includes('8')) animateCounter(stat, 8);
+                        else if (text.includes('24')) stat.textContent = '24/7';
+                    });
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
